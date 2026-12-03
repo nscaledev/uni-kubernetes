@@ -62,4 +62,9 @@ for pair in "${replicas[@]}"; do
 	' <<<"$scaled")" == "$name 1" ]] || die "expected a PodDisruptionBudget named $name for $name"
 done
 
+# The monitor takes its own resource settings, not the server's.
+[[ "$(helm template test charts/kubernetes --set monitor.resources.limits.cpu=7 |
+	yq -N 'select(.kind == "Deployment" and .metadata.name == "test-monitor") | .spec.template.spec.containers[0].resources.limits.cpu')" == 7 ]] ||
+	die "expected monitor.resources to set the monitor's resources"
+
 echo "chart render checks OK"

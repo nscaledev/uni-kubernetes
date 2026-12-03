@@ -19,7 +19,7 @@ spec:
       - name: {{ .Release.Name }}-monitor
         image: {{ include "unikorn.monitorImage" . }}
         resources:
-          {{- .Values.server.resources | toYaml | nindent 10 }}
+          {{- .Values.monitor.resources | toYaml | nindent 10 }}
         securityContext:
           readOnlyRootFilesystem: true
       serviceAccountName: {{ .Release.Name }}-monitor
