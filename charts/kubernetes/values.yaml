@@ -16,6 +16,9 @@ imagePullSecret: ~
 
 # Cluster manager controller specific configuration.
 clusterManagerController:
+  # Number of replicas. One is active at a time, holding a leader election
+  # Lease; the rest stand by to take over.
+  replicas: 1
   # Allows override of the global default image.
   image:
   # Allows resource limits to be set.
@@ -26,6 +29,9 @@ clusterManagerController:
 
 # Cluster controller specific configuration.
 clusterController:
+  # Number of replicas. One is active at a time, holding a leader election
+  # Lease; the rest stand by to take over.
+  replicas: 1
   # Allows override of the global default image.
   image:
   # Allows resource limits to be set.
@@ -36,6 +42,9 @@ clusterController:
 
 # Virtual cluster controller specific configuration.
 virtualClusterController:
+  # Number of replicas. One is active at a time, holding a leader election
+  # Lease; the rest stand by to take over.
+  replicas: 1
   # Allows override of the global default image.
   image: ~
   # Allows resource limits to be set.
@@ -51,6 +60,9 @@ virtualClusterController:
 
 # Monitor specific configuration.
 monitor:
+  # Number of replicas. Every replica runs every check; writes are guarded
+  # by resource version, so extra replicas only add reads and conflicts.
+  replicas: 1
   # Allows override of the global default image.
   image: ~
   # Allows resource limits to be set.
@@ -61,6 +73,10 @@ monitor:
 
 # REST server specific configuration.
 server:
+  # Number of replicas. Keep at one while concurrent requests can create
+  # duplicate implicit cluster managers, or leave quota allocations out of
+  # step with cluster sizes.
+  replicas: 1
   # An array of extra flags to append to the server configuration.
   extraFlags: ~
   # Allows override of the global default image.

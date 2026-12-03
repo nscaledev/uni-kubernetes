@@ -5,7 +5,7 @@ metadata:
   labels:
     {{- include "unikorn.labels" . | nindent 4 }}
 spec:
-  replicas: 1
+  replicas: {{ .Values.clusterManagerController.replicas }}
   selector:
     matchLabels:
       app: {{ .Release.Name }}-cluster-manager-controller
@@ -14,6 +14,7 @@ spec:
       labels:
         app: {{ .Release.Name }}-cluster-manager-controller
     spec:
+      {{- include "unikorn.topologySpread" (printf "%s-cluster-manager-controller" .Release.Name) | nindent 6 }}
       containers:
       - name: {{ .Release.Name }}-cluster-manager-controller
         image: {{ include "unikorn.clusterManagerControllerImage" . }}
