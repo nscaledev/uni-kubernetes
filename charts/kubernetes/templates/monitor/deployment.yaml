@@ -5,7 +5,7 @@ metadata:
   labels:
     {{- include "unikorn.labels" . | nindent 4 }}
 spec:
-  replicas: 1
+  replicas: {{ .Values.monitor.replicas }}
   selector:
     matchLabels:
       app: {{ .Release.Name }}-monitor
@@ -14,11 +14,12 @@ spec:
       labels:
         app: {{ .Release.Name }}-monitor
     spec:
+      {{- include "unikorn.topologySpread" (printf "%s-monitor" .Release.Name) | nindent 6 }}
       containers:
       - name: {{ .Release.Name }}-monitor
         image: {{ include "unikorn.monitorImage" . }}
         resources:
-          {{- .Values.server.resources | toYaml | nindent 10 }}
+          {{- .Values.monitor.resources | toYaml | nindent 10 }}
         securityContext:
           readOnlyRootFilesystem: true
       serviceAccountName: {{ .Release.Name }}-monitor

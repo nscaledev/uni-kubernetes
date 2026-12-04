@@ -1,0 +1,2 @@
+{{- $name := printf "%s-server" .Release.Name }}
+{{ include "unikorn.podDisruptionBudget" (list . $name $name) }}

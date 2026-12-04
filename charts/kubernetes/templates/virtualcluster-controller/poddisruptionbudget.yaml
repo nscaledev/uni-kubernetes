@@ -1,0 +1,2 @@
+{{- $name := printf "%s-virtualcluster-controller" .Release.Name }}
+{{ include "unikorn.podDisruptionBudget" (list . $name $name) }}

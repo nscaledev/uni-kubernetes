@@ -5,7 +5,7 @@ metadata:
   labels:
     {{- include "unikorn.labels" . | nindent 4 }}
 spec:
-  replicas: 1
+  replicas: {{ .Values.server.replicas }}
   selector:
     matchLabels:
       app: {{ .Release.Name }}-server
@@ -14,6 +14,7 @@ spec:
       labels:
         app: {{ .Release.Name }}-server
     spec:
+      {{- include "unikorn.topologySpread" (printf "%s-server" .Release.Name) | nindent 6 }}
       containers:
       - name: {{ .Release.Name }}-server
         image: {{ include "unikorn.serverImage" . }}

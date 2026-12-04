@@ -185,6 +185,7 @@ lint: $(GENDIR)
 	$(GOBIN)/golangci-lint run --timeout=10m ./...
 	helm lint --strict charts/kubernetes
 	go run ./hack/sanitize-applications
+	./hack/check_chart_render.sh
 
 # Validate the server OpenAPI schema is legit.
 .PHONY: validate

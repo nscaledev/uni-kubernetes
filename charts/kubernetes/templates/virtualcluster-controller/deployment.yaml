@@ -5,7 +5,7 @@ metadata:
   labels:
     {{- include "unikorn.labels" . | nindent 4 }}
 spec:
-  replicas: 1
+  replicas: {{ .Values.virtualClusterController.replicas }}
   selector:
     matchLabels:
       app: {{ .Release.Name }}-virtualcluster-controller
@@ -14,6 +14,7 @@ spec:
       labels:
         app: {{ .Release.Name }}-virtualcluster-controller
     spec:
+      {{- include "unikorn.topologySpread" (printf "%s-virtualcluster-controller" .Release.Name) | nindent 6 }}
       containers:
       - name: {{ .Release.Name }}-virtualcluster-controller
         image: {{ include "unikorn.virtualClusterControllerImage" . }}

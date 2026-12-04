@@ -1,0 +1,2 @@
+{{- $name := printf "%s-cluster-manager-controller" .Release.Name }}
+{{ include "unikorn.podDisruptionBudget" (list . $name $name) }}
