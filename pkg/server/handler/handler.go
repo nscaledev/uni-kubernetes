@@ -36,7 +36,6 @@ import (
 	"github.com/unikorn-cloud/kubernetes/pkg/server/handler/cluster"
 	"github.com/unikorn-cloud/kubernetes/pkg/server/handler/clustermanager"
 	"github.com/unikorn-cloud/kubernetes/pkg/server/handler/region"
-	"github.com/unikorn-cloud/kubernetes/pkg/server/handler/virtualcluster"
 	regionapi "github.com/unikorn-cloud/region/pkg/openapi"
 
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -358,119 +357,6 @@ func (h *Handler) GetApiV1OrganizationsOrganizationIDProjectsProjectIDClustersCl
 	}
 
 	result, err := h.clusterClient().GetKubeconfig(ctx, organizationID, projectID, clusterID)
-	if err != nil {
-		errors.HandleError(w, r, err)
-		return
-	}
-
-	h.setUncacheable(w)
-	util.WriteOctetStreamResponse(w, r, http.StatusOK, result)
-}
-
-func (h *Handler) virtualClusterClient() *virtualcluster.Client {
-	return virtualcluster.NewClient(h.client, h.identity, region.New(h.region))
-}
-
-func (h *Handler) GetApiV1OrganizationsOrganizationIDVirtualclusters(w http.ResponseWriter, r *http.Request, organizationID openapi.OrganizationIDParameter, params openapi.GetApiV1OrganizationsOrganizationIDVirtualclustersParams) {
-	ctx := r.Context()
-
-	result, err := h.virtualClusterClient().List(ctx, organizationID, params)
-	if err != nil {
-		errors.HandleError(w, r, err)
-		return
-	}
-
-	result = slices.DeleteFunc(result, func(resource openapi.VirtualKubernetesClusterRead) bool {
-		// The project ID comes from the read model (a stored label) so is a
-		// plain string; parse it to the typed ID for the scope check and fail
-		// closed (drop the resource) if it is somehow malformed.
-		projectID, err := identityids.ParseProjectID(resource.Metadata.ProjectId)
-		if err != nil {
-			return true
-		}
-
-		return rbac.AllowProjectScopeID(ctx, "kubernetes:virtualclusters", identityapi.Read, organizationID, projectID) != nil
-	})
-
-	h.setUncacheable(w)
-	util.WriteJSONResponse(w, r, http.StatusOK, result)
-}
-
-func (h *Handler) PostApiV1OrganizationsOrganizationIDProjectsProjectIDVirtualclusters(w http.ResponseWriter, r *http.Request, organizationID openapi.OrganizationIDParameter, projectID openapi.ProjectIDParameter) {
-	ctx := r.Context()
-
-	if err := rbac.AllowProjectScopeID(ctx, "kubernetes:virtualclusters", identityapi.Create, organizationID, projectID); err != nil {
-		errors.HandleError(w, r, err)
-		return
-	}
-
-	request := &openapi.VirtualKubernetesClusterWrite{}
-
-	if err := util.ReadJSONBody(r, request); err != nil {
-		errors.HandleError(w, r, err)
-		return
-	}
-
-	result, err := h.virtualClusterClient().Create(ctx, h.applicationBundleClient(), organizationID, projectID, request)
-	if err != nil {
-		errors.HandleError(w, r, err)
-		return
-	}
-
-	h.setUncacheable(w)
-	util.WriteJSONResponse(w, r, http.StatusAccepted, result)
-}
-
-func (h *Handler) DeleteApiV1OrganizationsOrganizationIDProjectsProjectIDVirtualclustersClusterID(w http.ResponseWriter, r *http.Request, organizationID openapi.OrganizationIDParameter, projectID openapi.ProjectIDParameter, clusterID openapi.VirtualKubernetesClusterIDParameter) {
-	ctx := r.Context()
-
-	if err := rbac.AllowProjectScopeID(ctx, "kubernetes:virtualclusters", identityapi.Delete, organizationID, projectID); err != nil {
-		errors.HandleError(w, r, err)
-		return
-	}
-
-	if err := h.virtualClusterClient().Delete(ctx, organizationID, projectID, clusterID); err != nil {
-		errors.HandleError(w, r, err)
-		return
-	}
-
-	h.setUncacheable(w)
-	w.WriteHeader(http.StatusAccepted)
-}
-
-func (h *Handler) PutApiV1OrganizationsOrganizationIDProjectsProjectIDVirtualclustersClusterID(w http.ResponseWriter, r *http.Request, organizationID openapi.OrganizationIDParameter, projectID openapi.ProjectIDParameter, clusterID openapi.VirtualKubernetesClusterIDParameter) {
-	ctx := r.Context()
-
-	if err := rbac.AllowProjectScopeID(ctx, "kubernetes:virtualclusters", identityapi.Update, organizationID, projectID); err != nil {
-		errors.HandleError(w, r, err)
-		return
-	}
-
-	request := &openapi.VirtualKubernetesClusterWrite{}
-
-	if err := util.ReadJSONBody(r, request); err != nil {
-		errors.HandleError(w, r, err)
-		return
-	}
-
-	if err := h.virtualClusterClient().Update(ctx, h.applicationBundleClient(), organizationID, projectID, clusterID, request); err != nil {
-		errors.HandleError(w, r, err)
-		return
-	}
-
-	h.setUncacheable(w)
-	w.WriteHeader(http.StatusAccepted)
-}
-
-func (h *Handler) GetApiV1OrganizationsOrganizationIDProjectsProjectIDVirtualclustersClusterIDKubeconfig(w http.ResponseWriter, r *http.Request, organizationID openapi.OrganizationIDParameter, projectID openapi.ProjectIDParameter, clusterID openapi.VirtualKubernetesClusterIDParameter) {
-	ctx := r.Context()
-
-	if err := rbac.AllowProjectScopeID(ctx, "kubernetes:virtualclusters", identityapi.Read, organizationID, projectID); err != nil {
-		errors.HandleError(w, r, err)
-		return
-	}
-
-	result, err := h.virtualClusterClient().GetKubeconfig(ctx, organizationID, projectID, clusterID)
 	if err != nil {
 		errors.HandleError(w, r, err)
 		return

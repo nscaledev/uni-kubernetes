@@ -262,54 +262,6 @@ type MachinePool struct {
 // Kubernetes cluster hosted by another one.
 type RegionTypeParameter string
 
-// VirtualKubernetesClusterId A virtual Kubernetes cluster ID.
-type VirtualKubernetesClusterId = kubernetesids.VirtualKubernetesClusterID
-
-// VirtualKubernetesClusterRead Virtual Kubernetes cluster read.
-type VirtualKubernetesClusterRead struct {
-	// Metadata Metadata required by project scoped resource reads.
-	Metadata externalRef0.ProjectScopedResourceReadMetadata `json:"metadata"`
-
-	// Spec Virtual Kubernetes cluster creation parameters.
-	Spec VirtualKubernetesClusterSpec `json:"spec"`
-}
-
-// VirtualKubernetesClusterSpec Virtual Kubernetes cluster creation parameters.
-type VirtualKubernetesClusterSpec struct {
-	// RegionId A region ID.
-	RegionId externalRef2.RegionId `json:"regionId"`
-
-	// WorkloadPools A set of virtual workload pools.
-	WorkloadPools VirtualKubernetesClusterWorkloadPools `json:"workloadPools"`
-}
-
-// VirtualKubernetesClusterWorkloadPool A virtual workload pool.
-type VirtualKubernetesClusterWorkloadPool struct {
-	// FlavorId The flavor's ID
-	FlavorId string `json:"flavorId"`
-
-	// Name The workload pool name.
-	Name string `json:"name"`
-
-	// Replicas The number of nodes.
-	Replicas int `json:"replicas"`
-}
-
-// VirtualKubernetesClusterWorkloadPools A set of virtual workload pools.
-type VirtualKubernetesClusterWorkloadPools = []VirtualKubernetesClusterWorkloadPool
-
-// VirtualKubernetesClusterWrite Virtual Kubernetes cluster create or update.
-type VirtualKubernetesClusterWrite struct {
-	// Metadata Metadata required for all API resource reads and writes.
-	Metadata externalRef0.ResourceWriteMetadata `json:"metadata"`
-
-	// Spec Virtual Kubernetes cluster creation parameters.
-	Spec VirtualKubernetesClusterSpec `json:"spec"`
-}
-
-// VirtualKubernetesClusters A list of virtual Kubernetes clusters.
-type VirtualKubernetesClusters = []VirtualKubernetesClusterRead
-
 // Volume A volume.
 type Volume struct {
 	// Size Disk size in GiB.
@@ -331,9 +283,6 @@ type ProjectIDParameter = externalRef1.ProjectId
 // RegionIDParameter A region ID.
 type RegionIDParameter = externalRef2.RegionId
 
-// VirtualKubernetesClusterIDParameter A virtual Kubernetes cluster ID.
-type VirtualKubernetesClusterIDParameter = VirtualKubernetesClusterId
-
 // ClusterManagerResponse A cluster manager.
 type ClusterManagerResponse = ClusterManagerRead
 
@@ -346,20 +295,11 @@ type KubernetesClusterResponse = KubernetesClusterRead
 // KubernetesClustersResponse A list of Kubernetes clusters.
 type KubernetesClustersResponse = KubernetesClusters
 
-// VirtualKubernetesClusterResponse Virtual Kubernetes cluster read.
-type VirtualKubernetesClusterResponse = VirtualKubernetesClusterRead
-
-// VirtualKubernetesClustersResponse A list of virtual Kubernetes clusters.
-type VirtualKubernetesClustersResponse = VirtualKubernetesClusters
-
 // CreateControlPlaneRequest A cluster manager.
 type CreateControlPlaneRequest = ClusterManagerWrite
 
 // CreateKubernetesClusterRequest Kubernetes cluster create or update.
 type CreateKubernetesClusterRequest = KubernetesClusterWrite
-
-// CreateVirtualKubernetesClusterRequest Virtual Kubernetes cluster create or update.
-type CreateVirtualKubernetesClusterRequest = VirtualKubernetesClusterWrite
 
 // GetApiV1OrganizationsOrganizationIDClustersParams defines parameters for GetApiV1OrganizationsOrganizationIDClusters.
 type GetApiV1OrganizationsOrganizationIDClustersParams struct {
@@ -374,13 +314,6 @@ type GetApiV1OrganizationsOrganizationIDRegionsParams struct {
 	RegionType RegionTypeParameter `form:"regionType" json:"regionType"`
 }
 
-// GetApiV1OrganizationsOrganizationIDVirtualclustersParams defines parameters for GetApiV1OrganizationsOrganizationIDVirtualclusters.
-type GetApiV1OrganizationsOrganizationIDVirtualclustersParams struct {
-	// Tag A set of tags to match against resources in the form "name=value",
-	// thus when encoded you get "?tag=foo%3Dcat&tag=bar%3Ddog".
-	Tag *externalRef0.TagSelectorParameter `form:"tag,omitempty" json:"tag,omitempty"`
-}
-
 // PostApiV1OrganizationsOrganizationIDProjectsProjectIDClustermanagersJSONRequestBody defines body for PostApiV1OrganizationsOrganizationIDProjectsProjectIDClustermanagers for application/json ContentType.
 type PostApiV1OrganizationsOrganizationIDProjectsProjectIDClustermanagersJSONRequestBody = ClusterManagerWrite
 
@@ -392,9 +325,3 @@ type PostApiV1OrganizationsOrganizationIDProjectsProjectIDClustersJSONRequestBod
 
 // PutApiV1OrganizationsOrganizationIDProjectsProjectIDClustersClusterIDJSONRequestBody defines body for PutApiV1OrganizationsOrganizationIDProjectsProjectIDClustersClusterID for application/json ContentType.
 type PutApiV1OrganizationsOrganizationIDProjectsProjectIDClustersClusterIDJSONRequestBody = KubernetesClusterWrite
-
-// PostApiV1OrganizationsOrganizationIDProjectsProjectIDVirtualclustersJSONRequestBody defines body for PostApiV1OrganizationsOrganizationIDProjectsProjectIDVirtualclusters for application/json ContentType.
-type PostApiV1OrganizationsOrganizationIDProjectsProjectIDVirtualclustersJSONRequestBody = VirtualKubernetesClusterWrite
-
-// PutApiV1OrganizationsOrganizationIDProjectsProjectIDVirtualclustersClusterIDJSONRequestBody defines body for PutApiV1OrganizationsOrganizationIDProjectsProjectIDVirtualclustersClusterID for application/json ContentType.
-type PutApiV1OrganizationsOrganizationIDProjectsProjectIDVirtualclustersClusterIDJSONRequestBody = VirtualKubernetesClusterWrite

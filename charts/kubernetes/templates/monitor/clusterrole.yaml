@@ -11,7 +11,6 @@ rules:
   resources:
   - clustermanagers
   - kubernetesclusters
-  - virtualkubernetesclusters
   verbs:
   - list
   - watch
@@ -22,7 +21,6 @@ rules:
   resources:
   - clustermanagers/status
   - kubernetesclusters/status
-  - virtualkubernetesclusters/status
   verbs:
   - patch
 # Get application bundles

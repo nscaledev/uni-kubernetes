@@ -13,10 +13,6 @@ v{{ .Chart.Version }}
 {{- .Values.clusterController.image | default (printf "%s/unikorn-cluster-controller:%s" (include "unikorn.defaultRepositoryPath" .) (.Values.tag | default (include "unikorn.defaultTag" .))) }}
 {{- end }}
 
-{{- define "unikorn.virtualClusterControllerImage" -}}
-{{- .Values.virtualClusterController.image | default (printf "%s/unikorn-virtualcluster-controller:%s" (include "unikorn.defaultRepositoryPath" .) (.Values.tag | default (include "unikorn.defaultTag" .))) }}
-{{- end }}
-
 {{- define "unikorn.monitorImage" -}}
 {{- .Values.monitor.image | default (printf "%s/unikorn-monitor:%s" (include "unikorn.defaultRepositoryPath" .) (.Values.tag | default (include "unikorn.defaultTag" .))) }}
 {{- end }}

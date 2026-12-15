@@ -60,16 +60,6 @@ func (c *Client) GetKubernetesCluster(ctx context.Context, name string) (*unikor
 	return result, nil
 }
 
-func (c *Client) GetVirtualKubernetesCluster(ctx context.Context, name string) (*unikornv1.VirtualKubernetesClusterApplicationBundle, error) {
-	result := &unikornv1.VirtualKubernetesClusterApplicationBundle{}
-
-	if err := c.client.Get(ctx, client.ObjectKey{Name: name}, result); err != nil {
-		return nil, err
-	}
-
-	return result, nil
-}
-
 func (c *Client) ListClusterManager(ctx context.Context) (*unikornv1.ClusterManagerApplicationBundleList, error) {
 	result := &unikornv1.ClusterManagerApplicationBundleList{}
 
@@ -90,18 +80,6 @@ func (c *Client) ListCluster(ctx context.Context) (*unikornv1.KubernetesClusterA
 	}
 
 	slices.SortStableFunc(result.Items, unikornv1.CompareKubernetesClusterApplicationBundle)
-
-	return result, nil
-}
-
-func (c *Client) ListVirtualCluster(ctx context.Context) (*unikornv1.VirtualKubernetesClusterApplicationBundleList, error) {
-	result := &unikornv1.VirtualKubernetesClusterApplicationBundleList{}
-
-	if err := c.client.List(ctx, result); err != nil {
-		return nil, err
-	}
-
-	slices.SortStableFunc(result.Items, unikornv1.CompareVirtualKubernetesClusterApplicationBundle)
 
 	return result, nil
 }

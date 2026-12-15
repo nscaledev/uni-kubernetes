@@ -90,17 +90,15 @@ func (a applicationSet) lookup(bundle, application string, reference corev1.Appl
 }
 
 type decodedObjects struct {
-	kubernetesClusterApplicationBundles       []*kubernetesv1.KubernetesClusterApplicationBundle
-	clusterManagerApplicationBundles          []*kubernetesv1.ClusterManagerApplicationBundle
-	virtualKubernetesClusterApplicationBundle []*kubernetesv1.VirtualKubernetesClusterApplicationBundle
-	applications                              applicationSet
+	kubernetesClusterApplicationBundles []*kubernetesv1.KubernetesClusterApplicationBundle
+	clusterManagerApplicationBundles    []*kubernetesv1.ClusterManagerApplicationBundle
+	applications                        applicationSet
 }
 
 //nolint:cyclop
 func decodeObjects(objects []*unstructured.Unstructured) (*decodedObjects, error) {
 	kcab := []*kubernetesv1.KubernetesClusterApplicationBundle{}
 	cmab := []*kubernetesv1.ClusterManagerApplicationBundle{}
-	vkcab := []*kubernetesv1.VirtualKubernetesClusterApplicationBundle{}
 	apps := applicationSet{}
 
 	for _, o := range objects {
@@ -127,14 +125,6 @@ func decodeObjects(objects []*unstructured.Unstructured) (*decodedObjects, error
 			}
 
 			cmab = append(cmab, t)
-		case "VirtualKubernetesClusterApplicationBundle":
-			t := &kubernetesv1.VirtualKubernetesClusterApplicationBundle{}
-
-			if err := runtime.DefaultUnstructuredConverter.FromUnstructured(o.Object, t); err != nil {
-				return nil, err
-			}
-
-			vkcab = append(vkcab, t)
 		case "HelmApplication":
 			t := &corev1.HelmApplication{}
 
@@ -149,10 +139,9 @@ func decodeObjects(objects []*unstructured.Unstructured) (*decodedObjects, error
 	}
 
 	result := &decodedObjects{
-		kubernetesClusterApplicationBundles:       kcab,
-		clusterManagerApplicationBundles:          cmab,
-		virtualKubernetesClusterApplicationBundle: vkcab,
-		applications: apps,
+		kubernetesClusterApplicationBundles: kcab,
+		clusterManagerApplicationBundles:    cmab,
+		applications:                        apps,
 	}
 
 	return result, nil
@@ -187,7 +176,6 @@ func validateApplicationBundle(name string, spec *kubernetesv1.ApplicationBundle
 	return nil
 }
 
-//nolint:cyclop
 func main() {
 	ctx := context.Background()
 
@@ -220,13 +208,6 @@ func main() {
 	}
 
 	for _, t := range decoded.clusterManagerApplicationBundles {
-		if err := validateApplicationBundle(t.Name, &t.Spec, decoded.applications, references); err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-	}
-
-	for _, t := range decoded.virtualKubernetesClusterApplicationBundle {
 		if err := validateApplicationBundle(t.Name, &t.Spec, decoded.applications, references); err != nil {
 			fmt.Println(err)
 			os.Exit(1)

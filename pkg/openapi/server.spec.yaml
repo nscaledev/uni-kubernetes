@@ -344,127 +344,6 @@ paths:
           $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/notFoundResponse'
         '500':
           $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/internalServerErrorResponse'
-  /api/v1/organizations/{organizationID}/virtualclusters:
-    description: Virtual cluster services.
-    parameters:
-    - $ref: '#/components/parameters/organizationIDParameter'
-    - $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/parameters/tagSelectorParameter'
-    get:
-      x-hidden: true
-      description: |-
-        List all virtual clusters within the organization.
-      security:
-      - oauth2Authentication: []
-      responses:
-        '200':
-          $ref: '#/components/responses/virtualKubernetesClustersResponse'
-        '400':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/badRequestResponse'
-        '401':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/unauthorizedResponse'
-        '403':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/forbiddenResponse'
-        '404':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/notFoundResponse'
-        '500':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/internalServerErrorResponse'
-  /api/v1/organizations/{organizationID}/projects/{projectID}/virtualclusters:
-    description: Virtual cluster services.
-    parameters:
-    - $ref: '#/components/parameters/organizationIDParameter'
-    - $ref: '#/components/parameters/projectIDParameter'
-    post:
-      x-hidden: true
-      description: |-
-        Creates a new virtual cluster.
-      security:
-      - oauth2Authentication: []
-      requestBody:
-        $ref: '#/components/requestBodies/createVirtualKubernetesClusterRequest'
-      responses:
-        '202':
-          $ref: '#/components/responses/virtualKubernetesClusterResponse'
-        '400':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/badRequestResponse'
-        '401':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/unauthorizedResponse'
-        '403':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/forbiddenResponse'
-        '409':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/conflictResponse'
-        '500':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/internalServerErrorResponse'
-  /api/v1/organizations/{organizationID}/projects/{projectID}/virtualclusters/{clusterID}:
-    description: Virtual cluster services.
-    parameters:
-    - $ref: '#/components/parameters/organizationIDParameter'
-    - $ref: '#/components/parameters/projectIDParameter'
-    - $ref: '#/components/parameters/virtualKubernetesClusterIDParameter'
-    put:
-      x-hidden: true
-      description: |-
-        Update a virtual cluster.
-      security:
-      - oauth2Authentication: []
-      requestBody:
-        $ref: '#/components/requestBodies/createVirtualKubernetesClusterRequest'
-      responses:
-        '202':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/acceptedResponse'
-        '400':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/badRequestResponse'
-        '401':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/unauthorizedResponse'
-        '403':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/forbiddenResponse'
-        '404':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/notFoundResponse'
-        '500':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/internalServerErrorResponse'
-    delete:
-      x-hidden: true
-      description: |-
-        Delete a virtual cluster.
-      security:
-      - oauth2Authentication: []
-      responses:
-        '202':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/acceptedResponse'
-        '400':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/badRequestResponse'
-        '401':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/unauthorizedResponse'
-        '403':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/forbiddenResponse'
-        '404':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/notFoundResponse'
-        '500':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/internalServerErrorResponse'
-  /api/v1/organizations/{organizationID}/projects/{projectID}/virtualclusters/{clusterID}/kubeconfig:
-    description: Virtual cluster services.
-    parameters:
-    - $ref: '#/components/parameters/organizationIDParameter'
-    - $ref: '#/components/parameters/projectIDParameter'
-    - $ref: '#/components/parameters/virtualKubernetesClusterIDParameter'
-    get:
-      x-hidden: true
-      description: |-
-        Get a virtual cluster's Kubernetes configuration.
-      security:
-      - oauth2Authentication: []
-      responses:
-        '200':
-          $ref: '#/components/responses/kubernetesClusterKubeconfigResponse'
-        '400':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/badRequestResponse'
-        '401':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/unauthorizedResponse'
-        '403':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/forbiddenResponse'
-        '404':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/notFoundResponse'
-        '500':
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/responses/internalServerErrorResponse'
 components:
   parameters:
     organizationIDParameter:
@@ -506,14 +385,6 @@ components:
       required: true
       schema:
         $ref: '#/components/schemas/kubernetesClusterId'
-    virtualKubernetesClusterIDParameter:
-      name: clusterID
-      in: path
-      description: |-
-        The virtual Kubernetes cluster ID.
-      required: true
-      schema:
-        $ref: '#/components/schemas/virtualKubernetesClusterId'
     regionTypeParameter:
       name: regionType
       in: query
@@ -533,14 +404,6 @@ components:
       type: string
       format: uuid
       x-go-type: kubernetesids.KubernetesClusterID
-      x-go-type-import:
-        name: kubernetesids
-        path: github.com/unikorn-cloud/kubernetes/pkg/ids
-    virtualKubernetesClusterId:
-      description: A virtual Kubernetes cluster ID.
-      type: string
-      format: uuid
-      x-go-type: kubernetesids.VirtualKubernetesClusterID
       x-go-type-import:
         name: kubernetesids
         path: github.com/unikorn-cloud/kubernetes/pkg/ids
@@ -835,66 +698,6 @@ components:
       type: array
       items:
         $ref: '#/components/schemas/kubernetesClusterRead'
-    virtualKubernetesClusterSpec: 
-      description: Virtual Kubernetes cluster creation parameters.
-      type: object
-      required:
-      - regionId
-      - workloadPools
-      properties:
-        regionId:
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/region/v1.17.4/pkg/openapi/server.spec.yaml#/components/schemas/regionId'
-        workloadPools:
-          $ref: '#/components/schemas/virtualKubernetesClusterWorkloadPools'
-    virtualKubernetesClusterWorkloadPools:
-      description: A set of virtual workload pools.
-      type: array
-      items:
-        $ref: '#/components/schemas/virtualKubernetesClusterWorkloadPool'
-    virtualKubernetesClusterWorkloadPool:
-      description: A virtual workload pool.
-      type: object
-      required:
-      - name
-      - flavorId
-      - replicas
-      properties:
-        name:
-          description: The workload pool name.
-          type: string
-        flavorId:
-          description: The flavor's ID
-          type: string
-        replicas:
-          description: The number of nodes.
-          type: integer
-    virtualKubernetesClusterRead:
-      description: Virtual Kubernetes cluster read.
-      type: object
-      required:
-      - metadata
-      - spec
-      properties:
-        metadata:
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/schemas/projectScopedResourceReadMetadata'
-        spec:
-          $ref: '#/components/schemas/virtualKubernetesClusterSpec'
-    virtualKubernetesClusterWrite:
-      description: Virtual Kubernetes cluster create or update.
-      type: object
-      required:
-      - metadata
-      - spec
-      properties:
-        metadata:
-          $ref: 'https://raw.githubusercontent.com/unikorn-cloud/core/v1.17.1/pkg/openapi/common.spec.yaml#/components/schemas/resourceWriteMetadata'
-        spec:
-          $ref: '#/components/schemas/virtualKubernetesClusterSpec'
-    virtualKubernetesClusters:
-      description: A list of virtual Kubernetes clusters.
-      type: array
-      items:
-        $ref: '#/components/schemas/virtualKubernetesClusterRead'
   requestBodies:
     createControlPlaneRequest:
       description: Control plane request parameters.
@@ -926,22 +729,6 @@ components:
                   flavorId: c7568e2d-f9ab-453d-9a3a-51375f78426b
                   replicas: 3
                 name: default
-    createVirtualKubernetesClusterRequest:
-      description: Virtual Kubernetes cluster request parameters.
-      required: true
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/virtualKubernetesClusterWrite'
-          example:
-            metadata:
-              name: cluster
-            spec:
-              regionId: b059b3e6-9ae5-42b7-94b4-f42fb7a6baee
-              workloadPools:
-              - name: default
-                flavorId: c7568e2d-f9ab-453d-9a3a-51375f78426b
-                replicas: 3
   responses:
     clusterManagerResponse:
       description: A cluster manager.
@@ -1029,48 +816,6 @@ components:
                     size: 50
                   flavorId: c7568e2d-f9ab-453d-9a3a-51375f78426b
                   replicas: 3
-    virtualKubernetesClusterResponse:
-      description: A virtual Kubernetes cluster.
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/virtualKubernetesClusterRead'
-          example:
-            metadata:
-              id: c7568e2d-f9ab-453d-9a3a-51375f78426b
-              name: cluster
-              organizationId: d4600d6e-e965-4b44-a808-84fb2fa36702
-              projectId: cae219d7-10e5-4601-8c2c-ee7e066b93ce
-              creationTime: 2023-07-31T10:45:45Z
-              provisioningStatus: provisioned
-              healthStatus: healthy
-            spec:
-              regionId: b059b3e6-9ae5-42b7-94b4-f42fb7a6baee
-              workloadPools:
-              - name: default
-                flavorId: c7568e2d-f9ab-453d-9a3a-51375f78426b
-                replicas: 3
-    virtualKubernetesClustersResponse:
-      description: A list of virtual Kubernetes clusters.
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/virtualKubernetesClusters'
-          example:
-          - metadata:
-              id: c7568e2d-f9ab-453d-9a3a-51375f78426b
-              name: cluster
-              organizationId: d4600d6e-e965-4b44-a808-84fb2fa36702
-              projectId: cae219d7-10e5-4601-8c2c-ee7e066b93ce
-              creationTime: 2023-07-31T10:45:45Z
-              provisioningStatus: provisioned
-              healthStatus: healthy
-            spec:
-              regionId: b059b3e6-9ae5-42b7-94b4-f42fb7a6baee
-              workloadPools:
-              - name: default
-                flavorId: c7568e2d-f9ab-453d-9a3a-51375f78426b
-                replicas: 3
   securitySchemes:
     oauth2Authentication:
       description: Operation requires OAuth 2.0 bearer token authentication.
