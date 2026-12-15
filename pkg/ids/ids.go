@@ -22,9 +22,7 @@ import (
 
 // KubernetesClusterID is a UUID-backed identifier for Kubernetes clusters. It is a
 // distinct named type so the compiler prevents accidental interchange with any other
-// ID type — a Kubernetes cluster and a virtual Kubernetes cluster are different
-// resource kinds (urn:unikorn:kubernetescluster:<uuid> vs
-// urn:unikorn:virtualkubernetescluster:<uuid>) even though both are UUIDs.
+// ID type.
 // UnmarshalText delegates to uuid.UUID, so the oapi-codegen runtime rejects
 // non-UUID path parameter values before any handler is reached.
 //
@@ -34,21 +32,6 @@ type KubernetesClusterID uuid.UUID
 func (v KubernetesClusterID) String() string                { return uuid.UUID(v).String() }
 func (v KubernetesClusterID) MarshalText() ([]byte, error)  { return uuid.UUID(v).MarshalText() }
 func (v *KubernetesClusterID) UnmarshalText(b []byte) error { return unmarshalUUID((*uuid.UUID)(v), b) }
-
-// VirtualKubernetesClusterID is a UUID-backed identifier for virtual Kubernetes
-// clusters. It is a distinct named type so the compiler prevents accidental
-// interchange with any other ID type (see KubernetesClusterID). UnmarshalText
-// delegates to uuid.UUID, so the oapi-codegen runtime rejects non-UUID path
-// parameter values before any handler is reached.
-//
-//nolint:recvcheck // UnmarshalText must be a pointer receiver; String/MarshalText are value receivers for fmt.Stringer compatibility.
-type VirtualKubernetesClusterID uuid.UUID
-
-func (v VirtualKubernetesClusterID) String() string               { return uuid.UUID(v).String() }
-func (v VirtualKubernetesClusterID) MarshalText() ([]byte, error) { return uuid.UUID(v).MarshalText() }
-func (v *VirtualKubernetesClusterID) UnmarshalText(b []byte) error {
-	return unmarshalUUID((*uuid.UUID)(v), b)
-}
 
 // ClusterManagerID is a UUID-backed identifier for cluster managers. It is a distinct
 // named type so the compiler prevents accidental interchange with any other ID type.
@@ -86,17 +69,6 @@ func ParseKubernetesClusterID(s string) (KubernetesClusterID, error) {
 	return KubernetesClusterID(id), nil
 }
 
-// ParseVirtualKubernetesClusterID parses s as a UUID into a VirtualKubernetesClusterID,
-// returning an error if s is not a valid UUID.
-func ParseVirtualKubernetesClusterID(s string) (VirtualKubernetesClusterID, error) {
-	id, err := uuid.Parse(s)
-	if err != nil {
-		return VirtualKubernetesClusterID{}, err
-	}
-
-	return VirtualKubernetesClusterID(id), nil
-}
-
 // ParseClusterManagerID parses s as a UUID into a ClusterManagerID, returning
 // an error if s is not a valid UUID.
 func ParseClusterManagerID(s string) (ClusterManagerID, error) {
@@ -113,13 +85,6 @@ func ParseClusterManagerID(s string) (ClusterManagerID, error) {
 // and in tests.
 func MustParseKubernetesClusterID(s string) KubernetesClusterID {
 	return KubernetesClusterID(uuid.MustParse(s))
-}
-
-// MustParseVirtualKubernetesClusterID parses s as a UUID into a VirtualKubernetesClusterID.
-// It panics if s is not a valid UUID, so use it only with compile-time constants
-// and in tests.
-func MustParseVirtualKubernetesClusterID(s string) VirtualKubernetesClusterID {
-	return VirtualKubernetesClusterID(uuid.MustParse(s))
 }
 
 // MustParseClusterManagerID parses s as a UUID into a ClusterManagerID.

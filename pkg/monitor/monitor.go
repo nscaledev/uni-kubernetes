@@ -87,7 +87,6 @@ func Run(ctx context.Context, c client.Client, o *Options) {
 		upgradeclustermanager.New(c),
 		health.New(c, driver, &unikornv1.ClusterManagerList{}),
 		health.New(c, driver, &unikornv1.KubernetesClusterList{}),
-		health.New(c, driver, &unikornv1.VirtualKubernetesClusterList{}),
 	}
 
 	for {

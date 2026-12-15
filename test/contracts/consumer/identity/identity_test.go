@@ -222,23 +222,6 @@ var _ = Describe("Identity Service Contract", func() {
 			})
 		})
 
-		Context("when creating a virtual cluster allocation", func() {
-			It("creates allocation for virtual cluster resources", func() {
-				params := allocationTestParams{
-					organizationID: "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
-					projectID:      "e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b",
-					resourceID:     "f6a7b8c9-d0e1-4f2a-3b4c-5d6e7f8a9b0c",
-					name:           "undefined",
-					kind:           "virtualcluster",
-					allocationKind: "clusters",
-					description:    "a request to create virtual cluster allocation",
-				}
-
-				setupCreateAllocationInteraction(pact, params)
-				Expect(pact.ExecuteTest(testingT, createAllocationTestFunc(ctx, params))).To(Succeed())
-			})
-		})
-
 		Context("when updating an allocation", func() {
 			It("updates allocation with new resource counts", func() {
 				organizationID := "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"
